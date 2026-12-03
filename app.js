@@ -86,95 +86,27 @@ async function loadShop() {
   const categories = [...new Set(data.map(p => p.category || "Otros"))];
 
   // Imágenes específicas por color
-  function colorImage(product, color) {
-    const name = product.name.toUpperCase();
+ function colorImage(product, color) {
+  const colorImages = product.color_images || {};
 
-    if (name === "SIENNA") {
-      if (color === "Gris oscuro")
-        return "assets/sienna-gris-oscuro.jpeg";
-
-      if (color === "Verde olivo")
-        return "assets/sienna-verde-olivo.jpeg";
-    }
-
-    if (name === "MILANO") {
-      if (color === "Blanco")
-        return "assets/milano-blanco.jpeg";
-
-      if (color === "Celeste")
-        return "assets/milano-celeste.jpeg";
-    }
-
-    return product.image_url || "";
+  if (colorImages[color]) {
+    return colorImages[color];
   }
 
-  container.innerHTML = categories.map(category => {
-    const products = data.filter(p => (p.category || "Otros") === category);
+  const name = product.name.toUpperCase();
 
-    return `
-      <h2>${esc(category)}</h2>
+  if (name === "SIENNA") {
+    if (color === "Gris oscuro") return "assets/sienna-gris-oscuro.jpeg";
+    if (color === "Verde olivo") return "assets/sienna-verde-olivo.jpeg";
+  }
 
-      <div class="product-grid">
+  if (name === "MILANO") {
+    if (color === "Blanco") return "assets/milano-blanco.jpeg";
+    if (color === "Celeste") return "assets/milano-celeste.jpeg";
+  }
 
-        ${products.map(p => {
-          const sizes = Array.isArray(p.sizes) ? p.sizes : [];
-          const colors = Array.isArray(p.colors) ? p.colors : [];
-
-          const firstColor = colors[0] || "Único";
-          const firstImage = colorImage(p, firstColor);
-
-          return `
-            <article class="product-card" data-product="${esc(p.name)}">
-
-              <div class="product-image">
-                ${
-                  firstImage
-                    ? `<img class="product-photo"
-                        src="${esc(firstImage)}"
-                        alt="${esc(p.name)}">`
-                    : `<div class="product-placeholder"></div>`
-                }
-              </div>
-
-              <div class="product-info">
-                <div>
-                  <h3>${esc(p.name)}</h3>
-                  <p>${esc(p.description || "")}</p>
-                </div>
-                <strong>${money(p.price)}</strong>
-              </div>
-
-              ${
-                colors.length
-                  ? `<label>Color
-                      <select class="color-select">
-                        ${colors.map(c => `<option>${esc(c)}</option>`).join("")}
-                      </select>
-                    </label>`
-                  : ""
-              }
-
-              ${
-                sizes.length
-                  ? `<label>Talla
-                      <select class="size-select">
-                        ${sizes.map(s => `<option>${esc(s)}</option>`).join("")}
-                      </select>
-                    </label>`
-                  : ""
-              }
-
-              <button class="button dynamic-add">
-                Añadir al carrito
-              </button>
-
-            </article>
-          `;
-        }).join("")}
-
-      </div>
-    `;
-  }).join("");
+  return product.image_url || "";
+}
 
   // Cambiar imagen al seleccionar color
   container.querySelectorAll(".product-card").forEach(card => {
@@ -221,7 +153,7 @@ function addToCart(product, color, size) {
       size,
       price: Number(product.price),
       qty: 1,
-      image: product.image_url || ""
+      image: (product.color_images || {})[color] || product.image_url || ""
     });
   }
 
