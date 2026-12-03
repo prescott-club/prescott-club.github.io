@@ -116,7 +116,11 @@ async function loadShop() {
 
     if (colorSelect && image && product) {
       colorSelect.addEventListener("change", () => {
-        image.src = colorImage(product, colorSelect.value);
+        const newImage = colorImage(product, colorSelect.value);
+
+if (newImage) {
+  image.src = newImage;
+}
       });
     }
   });
