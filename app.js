@@ -384,42 +384,7 @@ if (form) {
 }
 
 
-      /* Guardar productos del pedido */
 
-      const items = cart.map(x => ({
-        order_id: order.id,
-        product_name: x.product,
-        color: x.color,
-        size: x.size,
-        quantity: x.qty,
-        unit_price: x.price
-      }));
-
-      const { error: itemsError } = await sb
-        .from("order_items")
-        .insert(items);
-
-      if (itemsError) {
-        /* Si falla guardar los productos, eliminar el pedido incompleto */
-        await sb.from("orders").delete().eq("id", order.id);
-        throw itemsError;
-      }
-
-      alert("¡Pedido enviado correctamente! Prescott Club se pondrá en contacto contigo.");
-
-      saveCart([]);
-      form.reset();
-      renderCart();
-
-    } catch (error) {
-      console.error(error);
-      alert("Error al enviar el pedido: " + (error.message || "Inténtalo nuevamente."));
-    } finally {
-      button.disabled = false;
-      button.textContent = originalText;
-    }
-  });
-}
 
 updateCount();
 loadShop();
