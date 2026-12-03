@@ -326,6 +326,7 @@ function renderCart() {
   updateCount();
 }
 
+
 /* ENVIAR PEDIDO A SUPABASE */
 
 const form = document.getElementById("order-form");
@@ -348,25 +349,40 @@ if (form) {
     button.textContent = "Enviando pedido...";
 
     const formData = new FormData(form);
-    const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
 
     try {
-      /* Crear pedido */
+      const { data: orderId, error } = await sb.rpc("create_order", {
+        p_customer_name: formData.get("name"),
+        p_phone: formData.get("phone"),
+        p_address: formData.get("address"),
+        p_notes: formData.get("notes") || "",
+        p_items: cart.map(x => ({
+          product_name: x.product,
+          color: x.color,
+          size: x.size,
+          quantity: x.qty,
+          unit_price: x.price
+        }))
+      });
 
-      const { data: order, error: orderError } = await sb
-        .from("orders")
-        .insert({
-          customer_name: formData.get("name"),
-          phone: formData.get("phone"),
-          address: formData.get("address"),
-          notes: formData.get("notes") || "",
-          total: total,
-          status: "Pendiente"
-        })
-        .select()
-        .single();
+      if (error) throw error;
 
-      if (orderError) throw orderError;
+      alert("¡Pedido enviado correctamente! Prescott Club se pondrá en contacto contigo.");
+
+      saveCart([]);
+      form.reset();
+      renderCart();
+
+    } catch (error) {
+      console.error(error);
+      alert("Error al enviar el pedido: " + (error.message || "Inténtalo nuevamente."));
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+}
+
 
       /* Guardar productos del pedido */
 
