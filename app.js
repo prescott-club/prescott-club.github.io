@@ -112,6 +112,7 @@ async function loadShop() {
                   <p>${esc(p.description || "")}</p>
                 </div>
                 <strong>${money(p.price)}</strong>
+${Number(p.stock) <= 0 ? '<span class="stock-badge">AGOTADO</span>' : ''}
               </div>
               ${colors.length ? `
                 <label>Color
