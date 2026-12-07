@@ -230,28 +230,6 @@ function addToCart(product, color, size) {
   toast(product.name + " añadido a tu bolsa");
 }
 
-  const found = cart.find(x =>
-    x.product === product.name &&
-    x.color === color &&
-    x.size === size
-  );
-
-  if (found) {
-    found.qty++;
-  } else {
-    cart.push({
-      product: product.name,
-      color,
-      size,
-      price: Number(product.price),
-      qty: 1,
-      image: (product.color_images || {})[color] || product.image_url || ""
-    });
-  }
-
-  saveCart(cart);
-  toast(product.name + " añadido a tu bolsa");
-}
 
 /* CARRITO */
 
