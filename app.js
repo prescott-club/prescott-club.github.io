@@ -161,7 +161,7 @@ ${Number(p.stock) <= 0 ? '<span class="stock-badge">AGOTADO</span>' : ''}
 
   // Cambiar imagen al seleccionar color
   container.querySelectorAll(".product-card").forEach(card => {
-    const product = data.find(p => p.name === card.dataset.product);
+    const product = data.find(p => String(p.id) === card.dataset.product);
     const colorSelect = card.querySelector(".color-select");
     const image = card.querySelector(".product-photo");
 
@@ -180,7 +180,7 @@ if (newImage) {
   container.querySelectorAll(".dynamic-add").forEach(button => {
     button.addEventListener("click", () => {
       const card = button.closest(".product-card");
-      const product = data.find(p => p.name === card.dataset.product);
+      const product = data.find(p => String(p.id) === card.dataset.product);
 
       const color = card.querySelector(".color-select")?.value || "Único";
       const size = card.querySelector(".size-select")?.value || "Única";
