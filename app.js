@@ -321,8 +321,13 @@ function renderCart() {
       if (!currentCart[index]) return;
 
       if (action === "plus") {
-        currentCart[index].qty++;
-      }
+  if (currentCart[index].qty >= Number(currentCart[index].stock || 0)) {
+    toast("No hay más unidades disponibles");
+    return;
+  }
+
+  currentCart[index].qty++;
+}
 
       if (action === "minus") {
         currentCart[index].qty--;
