@@ -126,9 +126,9 @@ ${Number(p.stock) <= 0 ? '<span class="stock-badge">AGOTADO</span>' : ''}
                     ${sizes.map(s => `<option>${esc(s)}</option>`).join("")}
                   </select>
                 </label>` : ""}
-              <button class="button dynamic-add" type="button">
-                Añadir al carrito
-              </button>
+              <button class="button dynamic-add" type="button" ${Number(p.stock) <= 0 ? "disabled" : ""}>
+  ${Number(p.stock) <= 0 ? "AGOTADO" : "Añadir al carrito"}
+</button>
             </article>
           `;
         }).join("")}
