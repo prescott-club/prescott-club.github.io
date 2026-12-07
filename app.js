@@ -386,12 +386,13 @@ if (form) {
         p_address: formData.get("address"),
         p_notes: formData.get("notes") || "",
         p_items: cart.map(x => ({
-          product_name: x.product,
-          color: x.color,
-          size: x.size,
-          quantity: x.qty,
-          unit_price: x.price
-        }))
+  product_id: x.product_id,
+  product_name: x.product,
+  color: x.color,
+  size: x.size,
+  quantity: x.qty,
+  unit_price: x.price
+}))
       });
 
       if (error) throw error;
