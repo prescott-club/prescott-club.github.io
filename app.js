@@ -99,7 +99,7 @@ async function loadShop() {
           const firstImage = colorImage(p, firstColor);
 
           return `
-            <article class="product-card" data-product="${esc(p.name)}">
+            <article class="product-card" data-product="${esc(p.id)}">
               <div class="product-image">
                 ${firstImage
                   ? `<img class="product-photo" src="${esc(firstImage)}" alt="${esc(p.name)}">`
