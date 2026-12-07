@@ -191,7 +191,44 @@ if (newImage) {
 }
 
 function addToCart(product, color, size) {
+  if (!product || Number(product.stock) <= 0) {
+    toast("Producto agotado");
+    return;
+  }
+
   const cart = readCart();
+
+  const found = cart.find(x =>
+    x.product_id === product.id &&
+    x.color === color &&
+    x.size === size
+  );
+
+  const currentQty = found ? Number(found.qty) : 0;
+
+  if (currentQty >= Number(product.stock)) {
+    toast("No hay más unidades disponibles");
+    return;
+  }
+
+  if (found) {
+    found.qty++;
+  } else {
+    cart.push({
+      product_id: product.id,
+      product: product.name,
+      color,
+      size,
+      price: Number(product.price),
+      qty: 1,
+      stock: Number(product.stock),
+      image: (product.color_images || {})[color] || product.image_url || ""
+    });
+  }
+
+  saveCart(cart);
+  toast(product.name + " añadido a tu bolsa");
+}
 
   const found = cart.find(x =>
     x.product === product.name &&
