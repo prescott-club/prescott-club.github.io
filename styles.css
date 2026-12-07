@@ -92,3 +92,14 @@
   display: block;
   mix-blend-mode: multiply;
 }
+.stock-badge {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 5px 10px;
+  background: #222;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
